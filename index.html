@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Tech Store - Inicio</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <style>
+    /* Animaciones extra para darle estilo gamer */
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: radial-gradient(circle at center, #0b0f13, #06090d);
+      animation: glowPulse 4s infinite alternate;
+    }
+    .hero h2 {
+      font-size: 2.5rem;
+      color: #00d4ff;
+      text-shadow: 0 0 10px #00d4ff, 0 0 20px #ff2b6d;
+      animation: fadeIn 1s ease;
+    }
+    .hero p {
+      margin: 1rem 0;
+      color: #0a2b49;
+    }
+    .categorias {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .categoria {
+      background: #0a2b49;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      transition: .8s;
+      cursor: pointer;
+    }
+    .categoria:hover {
+      transform: scale(1.5) rotate(-360deg);
+      box-shadow: 0 0 20px #00d4ff88, 0 0 40px #ff2b6d55;
+    }
+    .producto {
+      perspective: 1000px;
+    }
+    .producto .card {
+      transform-style: preserve-3d;
+      transition: transform .3s;
+    }
+    .producto:hover .card {
+      transform: rotateY(10deg) rotateX(10deg) scale(1.05);
+    }
+    @keyframes glowPulse {
+      from { box-shadow: 0 0 10px #00d4ff, 0 0 30px #ff2b6d55; }
+      to { box-shadow: 0 0 20px #ff2b6d, 0 0 40px #00d4ff55; }
+    }
+  </style>
+</head>
+<body>
+<header class="header">
+  <h1 style="color:#00d4ff">⚡ Tech Store ⚡</h1>
+  <nav class="header__nav">
+    <a href="index.html">Inicio</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="carrito.html">Carrito</a>
+    <a href="registro.html">Registro</a>
+    <a href="admin.html">Admin</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+</header>
+
+<!-- Hero principal -->
+<section class="hero">
+  <h2 class="bienvenida">👋 ¡Bienvenido a TechStore!</h2>
+  <p class="slogan">"Donde la tecnología se vive al estilo gamer" 🎮</p>
+  <a href="catalogo.html">
+    <button class="btn btn-cta">Explorar catálogo 🚀</button>
+  </a>
+</section>
+
+<style>
+  .bienvenida {
+    font-size: 2.5rem;
+    color: #00d4ff;
+    text-shadow: 0 0 10px #00d4ff, 0 0 20px #ff2b6d;
+    animation: fadeInDown 1s ease;
+  }
+  .slogan {
+    margin: 1rem 0;
+    font-size: 1.2rem;
+    color: #cfe8ff;
+    animation: fadeInUp 1.2s ease;
+  }
+  .btn-cta {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    animation: pulse 2s infinite;
+  }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 10px #00d4ff; }
+    50% { transform: scale(1.1); box-shadow: 0 0 20px #ff2b6d; }
+    100% { transform: scale(1); box-shadow: 0 0 10px #00d4ff; }
+  }
+</style>
+
+
+<!-- Hero principal -->
+<section>
+  <h2 style="text-align:center">Categorías Populares</h2>
+  <div class="categorias">
+    <a href="catalogo.html#audio" class="categoria">🎧 Audio</a>
+    <a href="catalogo.html#teclados" class="categoria">⌨️ Teclados</a>
+    <a href="catalogo.html#mouse" class="categoria">🖱️ Mouse</a>
+    <a href="catalogo.html#wearables" class="categoria">⌚ Wearables</a>
+  </div>
+</section>
+
+<!-- Productos destacados -->
+<main>
+  <h2 style="text-align:center">🔥 Productos Destacados 🔥</h2>
+  <div class="productos-grid">
+    <div class="producto" data-anim>
+      <div class="card">
+        <img src="img/teclado.png" alt="Teclado Mecánico">
+        <h3>Teclado Mecánico RGB</h3>
+        <p>$200.000</p>
+        <button class="btn" onclick="agregarProducto('Teclado Mecánico RGB',200.000,'img/teclado.png')">Agregar</button>
+      </div>
+    </div>
+    <div class="producto" data-anim>
+      <div class="card">
+        <img src="img/mouse.png" alt="Mouse Gamer">
+        <h3>Mouse Gamer</h3>
+        <p>$150.000</p>
+        <button class="btn" onclick="agregarProducto('Mouse Gamer',150.000,'img/mouse.png')">Agregar</button>
+      </div>
+    </div>
+    <div class="producto" data-anim>
+      <div class="card">
+        <img src="img/auriculares.png" alt="Auriculares Gamer">
+        <h3>Auriculares Gamer</h3>
+        <p>$180.000</p>
+        <button class="btn" onclick="agregarProducto('Auriculares Gamer',180.000,'img/auriculares.png')">Agregar</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2025 Tech Store - Todos los derechos reservados</p>
+  <a href="privacidad.html">Privacidad</a> | 
+  <a href="datos.html">Datos</a>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  // Animar elementos al hacer scroll
+  const animElems = document.querySelectorAll("[data-anim]");
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.style.animation="fadeIn 1s ease forwards";
+      }
+    });
+  },{threshold:.2});
+  animElems.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
+

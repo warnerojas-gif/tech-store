@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Tech Store - Catálogo</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <style>
+    .catalogo-hero {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: linear-gradient(135deg, #0b0f13 30%, #111827 100%);
+      border-bottom: 2px solid #00d4ff55;
+    }
+    .catalogo-hero h2 {
+      font-size: 2rem;
+      color: #00d4ff;
+      text-shadow: 0 0 10px #00d4ff, 0 0 20px #ff2b6d;
+    }
+    .producto .card {
+      transition: transform .3s, box-shadow .3s;
+      background: #0b0f13;
+      padding: 1rem;
+      border-radius: 12px;
+    }
+    .producto:hover .card {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 0 20px #00d4ff88, 0 0 40px #ff2b6d44;
+    }
+  </style>
+</head>
+<body>
+<header class="header">
+  <h1 style="color:#00d4ff">🛍️ Catálogo Tech Store</h1>
+  <nav class="header__nav">
+    <a href="index.html">Inicio</a>
+    <a href="carrito.html">Carrito</a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="catalogo-hero">
+  <h2>Explora nuestro catálogo futurista 🚀</h2>
+  <p>Encuentra desde periféricos gamer hasta gadgets inteligentes.</p>
+</section>
+
+<!-- Grid de productos -->
+<main>
+  <div class="productos-grid">
+    <!-- Línea 1 -->
+    <div class="producto" id="teclados" data-anim>
+      <div class="card">
+        <img src="img/teclado.png" alt="Teclado Mecánico">
+        <h3>Teclado Mecánico RGB</h3>
+        <p>$200.000</p>
+        <button class="btn" onclick="agregarProducto('Teclado Mecánico RGB',200.000,'img/teclado.png')">Agregar</button>
+      </div>
+    </div>
+    <div class="producto" data-anim>
+      <div class="card">
+        <img src="img/mouse.png" alt="Mouse Gamer">
+        <h3>Mouse Gamer</h3>
+        <p>$150.000</p>
+        <button class="btn" onclick="agregarProducto('Mouse Gamer',150.000,'img/mouse.png')">Agregar</button>
+      </div>
+    </div>
+    <div class="producto" data-anim>
+      <div class="card">
+        <img src="img/auriculares.png" alt="Auriculares Gamer">
+        <h3>Auriculares Gamer</h3>
+        <p>$180.000</p>
+        <button class="btn" onclick="agregarProducto('Auriculares Gamer',180.000,'img/auriculares.png')">Agregar</button>
+      </div>
+    </div>
+    <!-- Línea 2 -->
+    <div class="producto" data-anim>
+      <div class="card">
+        <img src="img/cafetera.png" alt="Cafetera Gamer">
+        <h3>Cafetera Compacta</h3>
+        <p>$250.000</p>
+        <button class="btn" onclick="agregarProducto('Cafetera Compacta',250.000,'img/cafetera.png')">Agregar</button>
+      </div>
+    </div>
+    <div class="producto" data-anim>
+      <div class="card">
+        <img src="img/reloj.png" alt="Reloj Inteligente">
+        <h3>Reloj Inteligente</h3>
+        <p>$300.000</p>
+        <button class="btn" onclick="agregarProducto('Reloj Inteligente',300.000,'img/reloj.png')">Agregar</button>
+      </div>
+    </div>
+    <!-- Nuevos artículos -->
+    <div class="producto" data-anim>
+      <div class="card">
+        <img src="img/laptop gamer rtx.webp" alt="Laptop Gamer">
+        <h3>Laptop Gamer RTX</h3>
+        <p>$2,000.000</p>
+        <button class="btn" onclick="agregarProducto('Laptop Gamer RTX',2.000000,'img/laptop.png')">Agregar</button>
+      </div>
+    </div>
+    <div class="producto" data-anim>
+      <div class="card">
+        <img src="img/silla gamer.webp" alt="Silla Gamer">
+        <h3>Silla Gamer Ergonomica</h3>
+        <p>$400.000</p>
+        <button class="btn" onclick="agregarProducto('Silla Gamer Ergonomica',400.000,'img/silla.png')">Agregar</button>
+      </div>
+    </div>
+    <div class="producto" data-anim>
+      <div class="card">
+        <img src="img/monitor curvo.webp" alt="Monitor Curvo">
+        <h3>Monitor Curvo 32''</h3>
+        <p>$700.000</p>
+        <button class="btn" onclick="agregarProducto('Monitor Curvo 32',700.000,'img/monitor.png')">Agregar</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2025 Tech Store</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script>
+  // Animar aparición con scroll
+  const animElems = document.querySelectorAll("[data-anim]");
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.style.animation="fadeIn 1s ease forwards";
+      }
+    });
+  },{threshold:.2});
+  animElems.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

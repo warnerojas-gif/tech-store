@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Tech Store - Admin</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .pedido-card {
+      background: #0b0f13;
+      border-radius: 12px;
+      padding: 1rem;
+      margin: 1rem 0;
+      box-shadow: 0 0 10px #00d4ff55, 0 0 20px #ff2b6d33;
+      animation: fadeIn .6s ease;
+    }
+    .pedido-card h3 {
+      color: #00d4ff;
+    }
+    .pedido-card select {
+      background: #071018;
+      color: #cfe8ff;
+      border: 1px solid #00d4ff;
+      border-radius: 6px;
+      padding: .3rem;
+    }
+  </style>
+</head>
+<body>
+<header class="header">
+  <h1 style="color:#00d4ff">📦 Panel de Administración</h1>
+  <nav class="header__nav">
+    <a href="index.html">Inicio</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="carrito.html">Carrito</a>
+  </nav>
+</header>
+
+<main style="padding:1rem">
+  <h2>Historial de pedidos</h2>
+  <div id="pedidos"></div>
+</main>
+
+<footer>
+  <p>&copy; 2025 Tech Store</p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
+

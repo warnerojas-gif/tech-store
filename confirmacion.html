@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Confirmación de Pedido - Tech Store</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .confirmacion {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+    .checkmark {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg,#00d4ff,#ff2b6d);
+      box-shadow: 0 0 20px #00d4ff, 0 0 40px #ff2b6d88;
+      margin-bottom: 1.5rem;
+      animation: pulse 1.5s infinite;
+    }
+    .checkmark span {
+      font-size: 3rem;
+      color: #061018;
+    }
+    .confirmacion h2 {
+      color: #00d4ff;
+      text-shadow: 0 0 10px #00d4ff, 0 0 20px #ff2b6d;
+    }
+    .confirmacion p {
+      color: #cfe8ff;
+      margin: 1rem 0;
+    }
+    .btns {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+<header class="header">
+  <h1 style="color:#00d4ff">✅ Pedido confirmado</h1>
+</header>
+
+<main>
+  <div class="confirmacion">
+    <div class="checkmark">
+      <span>✔</span>
+    </div>
+    <h2>¡Gracias por tu compra!</h2>
+    <p>Tu pedido ha sido procesado con éxito.  
+       Recibirás una notificación cuando esté en camino 🚚.</p>
+
+    <div class="btns">
+      <a href="index.html"><button class="btn">Volver al inicio</button></a>
+      <a href="catalogo.html"><button class="btn">Seguir comprando</button></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2025 Tech Store</p>
+</footer>
+</body>
+</html>

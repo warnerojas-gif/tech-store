@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Tech Store - Carrito</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* 🔹 Mejoras visuales para los métodos de pago */
+    .metodos {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .metodo-card {
+      flex: 1;
+      background: #0b0f13;
+      padding: 1.5rem;
+      border-radius: 15px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      text-align: center;
+      font-size: 1.2rem;
+      transition: all .3s ease;
+    }
+    .metodo-card:hover {
+      transform: translateY(-5px) scale(1.05);
+      border-color: #00d4ff;
+      box-shadow: 0 0 15px #00d4ff88, 0 0 30px #ff2b6d55;
+    }
+    .metodo-card.active {
+      border-color: #ff2b6d;
+      box-shadow: 0 0 20px #ff2b6d, 0 0 40px #00d4ff88;
+      transform: scale(1.07);
+    }
+  </style>
+</head>
+<body>
+<header class="header">
+  <h1 style="color:#00d4ff">🛒 Carrito de Compras</h1>
+  <nav class="header__nav">
+    <a href="index.html">Inicio</a>
+    <a href="catalogo.html">Catálogo</a>
+  </nav>
+</header>
+
+<main style="padding:1rem">
+  <h2>Tu Carrito</h2>
+  <!-- 🔹 Aquí se dibujan los productos -->
+  <div id="carrito"></div>
+
+  <h2 style="margin-top:2rem">Método de pago</h2>
+  <div class="metodos">
+    <div class="metodo-card">💳 Tarjeta de crédito</div>
+    <div class="metodo-card">🏦 Transferencia</div>
+    <div class="metodo-card">💵 Contraentrega</div>
+  </div>
+
+ <button class="btn" style="margin-top:1.5rem" onclick="finalizarCompra()">
+  Finalizar compra
+</button>
+
+</main>
+
+<footer>
+  <p>&copy; 2025 Tech Store</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script src="js/main.js"></script>
+<script>
+  // 🔹 Script para activar selección de método de pago
+  document.querySelectorAll('.metodo-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.metodo-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
+
